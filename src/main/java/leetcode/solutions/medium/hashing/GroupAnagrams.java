@@ -6,6 +6,11 @@ import java.util.*;
  * Pattern: Hashing
  * Time complexity: O(n * m), where n is the number of strings and m is the length of the longest string.
  * Space complexity: O(n)
+ * Note: we cannot do patternToStringsMap.put(
+ *                              key, patternsToString.getOrDefault(pattern, new ArrayList<>())
+ *                                                   .add(s)
+ * );
+ * because List.add() returns a boolean, and patternsToStringMap expects List<String>.
  */
 
 public class GroupAnagrams {
@@ -18,7 +23,7 @@ public class GroupAnagrams {
             for (char c : s.toCharArray()) pattern[c - 'a']++;
 
             // We convert to String because arrays do not implement equals() and hashCode()
-            // based on their contents. Using String ensures correct key comparison.
+            // based on their contents. Using String ensures correct key comparison, as it implements those methods.
             String patternAsString = Arrays.toString(pattern);
 
             // computeIfAbsent avoids doing two lookups (putIfAbsent + get)
