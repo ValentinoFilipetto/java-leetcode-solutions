@@ -12,14 +12,14 @@ package leetcode.solutions.easy.various;
 
 public class MajorityElement {
     public int majorityElement(int[] nums) {
-        int res = 0, count = 0;
+        int count = 0;
+        int currentMajorityElement = nums[0];
 
         for (int num : nums) {
-            if (count == 0) {
-                res = num;
-            }
-            count += (num == res) ? 1 : -1;
+            if (num != currentMajorityElement) count--;
+            if (count == 0) currentMajorityElement = num;
+            count++;
         }
-        return res;
+        return currentMajorityElement;
     }
 }
