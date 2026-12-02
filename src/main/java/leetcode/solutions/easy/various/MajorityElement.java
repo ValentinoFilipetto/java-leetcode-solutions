@@ -16,9 +16,12 @@ public class MajorityElement {
         int currentMajorityElement = nums[0];
 
         for (int num : nums) {
+            if (num == currentMajorityElement) count++;
             if (num != currentMajorityElement) count--;
-            if (count == 0) currentMajorityElement = num;
-            count++;
+            if (count == 0) {
+                currentMajorityElement = num;
+                count++;
+            }
         }
         return currentMajorityElement;
     }
