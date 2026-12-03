@@ -20,7 +20,7 @@ public class TopKFrequentElements {
         List<List<Integer>> frequencies = new ArrayList<>();
 
         // Fill frequencies with empty buckets.
-        // Be mindful of off-by-one here; the frequency can equal nums.length;
+        // Be mindful of off-by-one here; the frequency can equal nums.length.
         for (int i = 0; i <= nums.length; i++) frequencies.add(new ArrayList<>());
 
         // Calculate frequencies.
