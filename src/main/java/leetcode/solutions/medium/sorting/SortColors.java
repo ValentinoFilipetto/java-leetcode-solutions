@@ -8,21 +8,15 @@ package leetcode.solutions.medium.sorting;
 
 public class SortColors {
     public void sortColors(int[] nums) {
-        int[] frequencies = new int[3];
+        int[] count = new int[3];
 
-        for (int num : nums) frequencies[num]++;
+        for (int num : nums) count[num]++;
 
-        for (int i = 0; i < nums.length; i++) {
-            if (frequencies[0] > 0) {
-                nums[i] = 0;
-                frequencies[0]--;
-            } else if (frequencies[1] > 0) {
-                nums[i] = 1;
-                frequencies[1]--;
-            } else {
-                nums[i] = 2;
-                frequencies[2]--;
-            }
+        int i = 0;
+        for (int j = 0; j < nums.length; j++) {
+            while (count[i] == 0) i++;
+            nums[j] = i;
+            count[i]--;
         }
     }
 }
