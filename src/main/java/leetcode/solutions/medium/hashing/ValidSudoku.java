@@ -4,30 +4,31 @@ import java.util.*;
 
 /**
  * Pattern: Hashing
- * Time complexity: O(n^2) - Structurally O(n^2) as it traverses every cell, but technically O(1) since the board is always 9x9.
- * Space complexity: O(n^2) - O(1) since board is 9x9
- * */
+ * Time complexity: O(n^2) - Structurally O(n^2) as it traverses every cell, but technically O(1) since the board is always 9 x 9.
+ * Space complexity: O(n^2) - O(1) since board is 9 x 9 in size.
+ */
 
 public class ValidSudoku {
     public boolean isValidSudoku(char[][] board) {
         Map<Integer, Set<Character>> rows = new HashMap<>();
         Map<Integer, Set<Character>> cols = new HashMap<>();
-        Map<String, Set<Character>> squares = new HashMap<>();
+        Map<String, Set<Character>> boxes = new HashMap<>();
 
         for (int r = 0; r < 9; r++) {
             for (int c = 0; c < 9; c++) {
-                if (board[r][c] == '.') continue;
-                String squareKey = (r / 3) + "," + (c / 3);
+                char val = board[r][c];
 
-                if (rows.computeIfAbsent(r, k -> new HashSet<>()).contains(board[r][c]) ||
-                        cols.computeIfAbsent(c, k -> new HashSet<>()).contains(board[r][c]) ||
-                        squares.computeIfAbsent(squareKey, k -> new HashSet<>()).contains(board[r][c])) {
-                    return false;
-                }
+                if (val == '.') continue;
 
-                rows.get(r).add(board[r][c]);
-                cols.get(c).add(board[r][c]);
-                squares.get(squareKey).add(board[r][c]);
+                String boxKey = Arrays.toString(new int[]{ r / 3, c / 3 });
+
+                if (rows.containsKey(r) && rows.get(r).contains(val) ||
+                    cols.containsKey(c) && cols.get(c).contains(val) ||
+                    boxes.containsKey(boxKey) && boxes.get(boxKey).contains(val)) return false;
+
+                rows.computeIfAbsent(r, k -> new HashSet<>()).add(val);
+                cols.computeIfAbsent(c, k -> new HashSet<>()).add(val);
+                boxes.computeIfAbsent(boxKey, k -> new HashSet<>()).add(val);
             }
         }
         return true;
