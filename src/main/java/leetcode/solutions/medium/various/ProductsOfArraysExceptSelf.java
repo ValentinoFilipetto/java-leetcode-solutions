@@ -1,25 +1,25 @@
 package leetcode.solutions.medium.various;
 
 /**
- * Pattern: Prefix & Suffix
+ * Pattern: Prefix & Suffix Products
  * Time complexity: O(n)
- * Space complexity: O(n)
+ * Space complexity: O(1)
  */
 
 public class ProductsOfArraysExceptSelf {
     public int[] productExceptSelf(int[] nums) {
         int[] res = new int[nums.length];
-        int prefix = 1;
 
+        int prefix = 1;
         for (int i = 0; i < nums.length; i++) {
             res[i] = prefix;
             prefix *= nums[i];
         }
 
-        int postfix = 1;
+        int suffix = 1;
         for (int i = nums.length - 1; i >= 0; i--) {
-            res[i] *= postfix;
-            postfix *= nums[i];
+            res[i] *= suffix;
+            suffix *= nums[i];
         }
         return res;
     }
