@@ -8,14 +8,15 @@ package leetcode.solutions.easy.twopointers;
 
 public class ReverseString {
     public void reverseString(char[] s) {
-        int left = 0, right = s.length - 1;
+        int l = 0;
+        int r = s.length - 1;
 
-        while (left < right) {
-            char tmp = s[left];
-            s[left] = s[right];
-            s[right] = tmp;
-            left++;
-            right--;
+        while (l < r) {
+            char tmp = s[l];
+            s[l] = s[r];
+            s[r] = tmp;
+            l++;
+            r--;
         }
     }
 }
