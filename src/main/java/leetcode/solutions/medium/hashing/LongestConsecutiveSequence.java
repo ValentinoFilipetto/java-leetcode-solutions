@@ -7,26 +7,29 @@ import java.util.Set;
  * Pattern: Hashing
  * Time complexity: O(n)
  * Space complexity: O(n)
+ * 
+ * Note: the reason why we loop over `seen` instead of `nums` is that we may have
+ * cases like this: nums = [1, 1, 1, ..., 1, 2, 3, ..., 50000]
+ * where the start of a long run appears many times, so the full run gets walked once for every copy.
+ * This gets us to O(n^2) and yields TLE on LeetCode.
  */
 
-public class LongestConsecutiveSequence {
+class Solution {
     public int longestConsecutive(int[] nums) {
-        Set<Integer> set = new HashSet<>();
+        Set<Integer> seen = new HashSet<>();
 
-        for (int num : nums) set.add(num);
+        for (int num : nums) seen.add(num);
 
-        int maxLength = 0;
-        for (int num: nums) {
-            if (set.contains(num - 1)) continue;
-            else {
-                int length = 1, curNum = num + 1;
-                while (set.contains(curNum)) {
-                    curNum++;
-                    length++;
-                }
-                maxLength = Math.max(maxLength, length);
-            }
+        int maxSoFar = 0;
+        for (int num : seen) {
+            int length = 1;
+
+            if (seen.contains(num - 1)) continue;
+
+            while (seen.contains(++num)) length++;
+
+            maxSoFar = Math.max(maxSoFar, length);
         }
-        return maxLength;
+        return maxSoFar;
     }
 }
